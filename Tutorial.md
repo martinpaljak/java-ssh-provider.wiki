@@ -111,7 +111,7 @@ for (String alias : Collections.list(ks.aliases())) {
 
 
 > [!TIP]
-> This can be triggered via Java's keytool as well:
+> This can be triggered via Java's `keytool` as well:
 >
 > `keytool -providerpath sshprovider.jar -providerclass com.hardssh.provider.SSHProvider -list -keystore NONE -storetype SSH -storepass NONE`
 >
