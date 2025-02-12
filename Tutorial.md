@@ -110,7 +110,7 @@ for (String alias : Collections.list(ks.aliases())) {
 > [!WARNING]
 > The list of available keys is refreshed only when the store is loaded or when `KeyStore.aliases()` is called.
 >
-> Trying to get a key handle with an alias for a key that has been removed _after_ calling `KeyStore.aliases()` will succeed, but signing with it _will fail_. Be sure to call `KeyStore.aliases()` to detect (re/un)plugged security tokens!
+> Trying to get a key handle with `KeyStore.getKey()` for an alias of a key that has been removed _after_ calling `KeyStore.aliases()` will succeed, but signing with it _will fail_. Be sure to call `KeyStore.aliases()` to detect (re/un)plugged security tokens!
 
 Keys (and certified keys) are reported by their `SHA-256` fingerprint. Unlike OpenSSH `ssh-add -l`, certificates are reported by their own fingerprint, rather than the fingerprint of the enclosed public key. This is to allow to reference both normal keys and certified keys uniquely with a short-ish deterministic identifier. When configuring an application that uses `SSHProvider`, it is _expected_ (but not mandatory) that the configuration shall specify the fingerprint of the _key_ to be used.
 
