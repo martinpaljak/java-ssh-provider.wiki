@@ -106,6 +106,14 @@ for (String alias : Collections.list(ks.aliases())) {
 }
 ```
 
+
+> [!TIP]
+> This can be triggered via Java's keytool as well:
+>
+> `keytool -providerpath sshprovider.jar -providerclass com.hardssh.provider.SSHProvider -list -keystore NONE -storetype SSH -storepass NONE`
+>
+> `keytool` expects all certificates to be of X509 type, so will barf if there are any SSH certificates.
+
 ## Aliases and finding keys
 > [!WARNING]
 > The list of available keys is refreshed only when the store is loaded or when `KeyStore.aliases()` is called.
