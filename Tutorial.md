@@ -82,6 +82,9 @@ CertificateFactory cf = CertificateFactory.getInstance("SSH");
 SSHCertificate cert = (SSHCertificate) cf.generateCertificate(new ByteArrayInputStream(blob));
 ```
 
+> [!WARNING]
+> A lot of software assumes `Certificate == X509Certificate` and will barf if presented something else. This includes Java's `keytool`/`jarsigner`! Thus `SSHProvider` makes `SSHCertificate` extend the default `Certificate` just for purity, not for interoperability: the only meaningful methods to call are `Certificate.getEncoded()`, `Certificate.getPublicKey()` and `Certificate.verify()`.
+
 # Working with keys in agent
 The main interface of `SSHProvider` for access to keys is "SSH" `KeyStore`. It makes all keys available in the SSH agent (the one listening at `$SSH_AUTH_SOCK`) accessible via the [KeyStore API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/KeyStore.html), and usable with the different signature generation methods described below.
 
