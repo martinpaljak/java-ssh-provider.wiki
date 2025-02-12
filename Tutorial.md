@@ -115,7 +115,7 @@ for (String alias : Collections.list(ks.aliases())) {
 >
 > `keytool -providerpath sshprovider.jar -providerclass com.hardssh.provider.SSHProvider -list -keystore NONE -storetype SSH -storepass NONE`
 >
-> `keytool` expects all certificates to be of X509 type, so will barf if there are any SSH certificates.
+> **NB:** `keytool` expects all certificates to be of `X509Certificate` type, so will barf if there are any SSH certificates.
 
 ## Aliases and finding keys
 > [!WARNING]
