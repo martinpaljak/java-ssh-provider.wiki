@@ -3,7 +3,7 @@
 >
 > It presumes prior knowledge of Java, (Open)SSH and basic public key cryptography from the reader.
 
-[`SSHProvider`](https://github.com/martinpaljak/java-ssh-provider) is a [Java Security](https://docs.oracle.com/en/java/javase/21/security/java-security-overview1.html) Provider for working with (Open)SSH keys, certificates and signatures. As such it needs to be [installed as a Security Provider](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/Security.html) first
+[`SSHProvider`](https://github.com/martinpaljak/java-ssh-provider) is a [Java Security](https://docs.oracle.com/en/java/javase/21/security/java-security-overview1.html) Provider for working with (Open)SSH keys, certificates and signatures. As such it needs to be [installed as a Security Provider](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/Security.html) first.
 
 ```java
 import com.hardssh.provider.SSHProvider;
@@ -33,7 +33,7 @@ For this to work, you need to have it declared as a dependency for your project.
 > [!IMPORTANT]
 > `SSHProvider` does not support nor encourage working with plaintext _private_ keys _by design_.
 >
-> But the 'P' in PKI stands for _Public_ keys, so those are something we'll encounter often.
+> But as the 'P' in PKI stands for _Public_ keys, so those are something we'll encounter often.
 
 The most widespread and familiar form of SSH public keys is the string format as seen one-per-line in `~/.ssh/authorized_keys` or `.ssh/known_hosts` or `allowed_signers` files, or in general the one-line `*.pub` text files (as they are found after key generation in `~/.ssh`).
 
