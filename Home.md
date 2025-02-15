@@ -5,7 +5,7 @@ The missing key management bridge between (Open)SSH and Java worlds. `SSHProvide
 - verify and create [`SSHSIG`](https://github.com/openssh/openssh-portable/blob/master/PROTOCOL.sshsig) and raw SSH signature formats, also with [SSH certificates](https://github.com/openssh/openssh-portable/blob/master/PROTOCOL.certkeys) (including [webauthn signatures](https://github.com/openssh/openssh-portable/blob/master/PROTOCOL.u2f#L222-L246))
 - use existing OpenSSH [`allowed_signers`](https://man.openbsd.org/ssh-keygen.1#ALLOWED_SIGNERS) trust anchoring files (as used by Git, for example)
 
-Pure java with _no 3rd party dependencies_!
+Pure Java with _zero 3rd party dependencies_!
 
 > [!TIP]
 > Sign easily with local hardware keys on remote machines with SSH agent forwarding ❤️ 
