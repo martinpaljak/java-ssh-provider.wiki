@@ -237,7 +237,7 @@ Files.writeString(Paths.get("data-to-be-signed.txt.sig"), sshsig);
 TODO (like above)
 
 > [!CAUTION]
-> It is _possible_ to check a `SSHSIG` signature _without_ specifying the namespace, but this is **highly discouraged** (and will log a warning).
+> It is possible to check a `SSHSIG` signature _without_ specifying the namespace, but this is **highly discouraged** (and will log a warning.
 
 # Using `allowed_signers` trust anchors
 
