@@ -138,6 +138,8 @@ It reflects on quarter century of ~~pain~~ ~~experience~~ agony with smart cards
 
 - http://www.jcraft.com/jsch/
 - https://github.com/apache/mina-sshd
+- https://github.com/eclipse-jgit/jgit/tree/master/org.eclipse.jgit.ssh.apache.agent
+- https://github.com/eclipse-jgit/jgit/tree/master/org.eclipse.jgit.ssh.apache/src/org/eclipse/jgit/internal/signing/ssh
 - https://github.com/profhenry/sshsig
 - https://github.com/sshtools/maverick-synergy
 - https://github.com/Tesco/ssh-certificates
