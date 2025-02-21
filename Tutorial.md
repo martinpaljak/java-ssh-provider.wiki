@@ -64,7 +64,7 @@ interface SSHIdentity {
 
 Working with `SSHIdentity` is preferred when you don't want to care if it is actually backed by a plain key or a certified key. It also has a `getComment()` method that returns the comment (if it was present in the parsed string).
 
-`SSHPublicKey` implements the standard Java [`PublicKey`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/PublicKey.html) interface and `SSHCertificate` is an instance of the standard Java [`Certificate`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/cert/Certificate.html) class. They both have a `getEncoded()` method that return the canonical _binary_ representation of each.
+`SSHPublicKey` implements the standard Java [`PublicKey`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/PublicKey.html) interface and `SSHCertificate` is an instance of the standard Java [`Certificate`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/cert/Certificate.html) class. `SSHCertificate` also implements `PublicKey` for the `SSHSIG` use cases explained below. They both have a `getEncoded()` method that return the canonical _binary_ representation of each.
 
 Those binary representations can be turned back into a `SSHPublicKey` with a [`KeyFactory`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/KeyFactory.html)
 
@@ -152,7 +152,7 @@ How the keys are generated or made available to the agent listening on `$SSH_AUT
 - to generate and verify `SSHSIG` signatures with any `PrivateKey` or `PublicKey`
 - to generate and verify low-level SSH signatures (`ecdsa-sha2-nistp256` etc) with any `PrivateKey` or `PublicKey`
 
-If you need to generate standard signatures of types `Ed25519`, `SHA256withECDSA`, `SHA384withECDSA`, `SHA512withECDSA`, `SHA256withRSA` or `SHA512withRSA` you can use corresponding keys from your agent by just accessing the keys via the KeyStore API. This should require no additional tuning other than registering the `SSHProvider` and picking the right key from the "SSH" `KeyStore`. 
+If you need to generate standard signatures of types `Ed25519`, `SHA256withECDSA`, `SHA384withECDSA`, `SHA512withECDSA`, `SHA256withRSA` or `SHA512withRSA` you can use corresponding keys from your agent by just accessing the keys via the `KeyStore` API. This should require no additional tuning other than registering the `SSHProvider` and picking the right key from the "SSH" `KeyStore`. Be sure to specify the Provider when requesting a Signature object with a standard signature type!
 
 The next "Fire-and-forget" use is generating (and verifying) `SSHSIG` signatures with any of the keys available from the SSH KeyStore. This includes SSH certificates and the more exotic SSH-only key types like FIDO keys. Or any existing supported standard Java keys (which could be plaintext BouncyCastle or coming from a 40k$ HSM). `SSHSIG` requires some additional setup and coding.
 
@@ -183,7 +183,7 @@ Signature signature = Signature.getInstance("SSHSIG");
 > All `SSHSIG`-s are scoped to a [namespace](https://github.com/openssh/openssh-portable/blob/master/PROTOCOL.sshsig#L53-L57), which MUST be provided with signature parameter before signing can be done.
 
 ```java
-signature.setParameter(new SSHSIGSigningParametersSpec("namespace"));
+signature.setParameter(new SSHSIGSigningParameters("namespace"));
 ```
 The namespace used for Git signatures is "git" and for file signatures it is common to use "file".
 
@@ -196,8 +196,12 @@ KeyPairGenerator kpg = KeyPairGenerator.getInstance("...");
 ...
 KeyPair kp = kpg.generateKeyPair();
 
-signature.setParameter(new SSHSIGSigningParameter("namespace", kp.getPublic(), "SHA-256"));
+signature.setParameter(new SSHSIGSigningParameters("namespace", kp.getPublic(), "SHA-256"));
 ```
+
+> [!NOTE]
+> The `SSHSIG` data structure can include a full SSH certificate, even if the actual signing happens with a "simple" key. So be sure to specify the right `SSHIdentity` in the parameter, or just the plain key will be embedded!
+
 
 Now you can initialize the Signature object with your chosen `PrivateKey`
 
@@ -238,6 +242,8 @@ TODO (like above)
 
 > [!CAUTION]
 > It is possible to check a `SSHSIG` signature _without_ specifying the namespace, but this is **highly discouraged** (and will log a warning.
+>
+> Similarly, while the actual signature is generated with the "simple" key, the `SSHSIG` data structure may include a full certificate. A warning is shown if the verification engine was not initialized with the `SSHCertificate` cast to a `PublicKey`. Cryptographic verification will fail if the key and the certificate don't match.
 
 # Using `allowed_signers` trust anchors
 
