@@ -1,4 +1,11 @@
 # SSHProvider.java
+[![LGPL-3.0 licensed](https://img.shields.io/badge/license-LGPL-blue.svg)](https://github.com/martinpaljak/java-ssh-provider/blob/main/LICENSE)
+&nbsp;[![Latest release](https://img.shields.io/github/release/martinpaljak/java-ssh-provider.svg)](https://github.com/martinpaljak/java-ssh-provider/releases/latest)
+&nbsp;[![Maven version](https://img.shields.io/maven-metadata/v?label=javacard.pro%20version&metadataUrl=https%3A%2F%2Fmvn.javacard.pro%2Fmaven%2FSNAPSHOTS%2Fcom%2Fgithub%2Fmartinpaljak%2Fsshprovider%2Fmaven-metadata.xml)](https://gist.github.com/martinpaljak/c77d11d671260e24eef6c39123345cae)
+&nbsp;[![Build status](https://github.com/martinpaljak/java-ssh-provider/actions/workflows/robot.yml/badge.svg?branch=main)](https://github.com/martinpaljak/java-ssh-provider/actions)
+&nbsp;[![Made in Estonia](https://img.shields.io/badge/Made_in-Estonia-blue)](https://estonia.ee)
+
+
 The missing key management bridge between (Open)SSH and Java worlds. `SSHProvider` (a Java Security Provider) makes SSH **keys**, **certificates** and **signatures** first-class citizens in the Java ecosystem:
 - access keys and certificates in any [compatible agent](https://datatracker.ietf.org/doc/draft-ietf-sshm-ssh-agent/) (as set in `$SSH_AUTH_SOCK`) via Java [`KeyStore`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/KeyStore.html)
 - use hardware-backed agent keys with standard Java [`Signature`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/Signature.html) like normal keys
