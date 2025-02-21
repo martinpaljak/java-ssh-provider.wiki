@@ -154,6 +154,10 @@ How the keys are generated or made available to the agent listening on `$SSH_AUT
 
 If you need to generate standard signatures of types `Ed25519`, `SHA256withECDSA`, `SHA384withECDSA`, `SHA512withECDSA`, `SHA256withRSA` or `SHA512withRSA` you can use corresponding keys from your agent by just accessing the keys via the `KeyStore` API. This should require no additional tuning other than registering the `SSHProvider` and picking the right key from the "SSH" `KeyStore`. Be sure to specify the Provider when requesting a Signature object with a standard signature type!
 
+```java
+Signature sig = Signature.getInstance("SHA256withECDSA", new SSHProvider());
+```
+
 The next "Fire-and-forget" use is generating (and verifying) `SSHSIG` signatures with any of the keys available from the SSH KeyStore. This includes SSH certificates and the more exotic SSH-only key types like FIDO keys. Or any existing supported standard Java keys (which could be plaintext BouncyCastle or coming from a 40k$ HSM). `SSHSIG` requires some additional setup and coding.
 
 The third and probably least interesting use case is generating and verifying low level SSH signatures of any type, some of what requires delicate tuning and should probably not be done outside of test and debug contexts.
