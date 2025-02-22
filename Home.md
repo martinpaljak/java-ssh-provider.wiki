@@ -1,3 +1,6 @@
+> [!WARNING]
+> This page serves as editor for the upcoming README. Head to [repo home](https://github.com/martinpaljak/java-ssh-provider) or read the [[Tutorial]].
+
 # SSHProvider.java
 [![LGPL-3.0 licensed](https://img.shields.io/badge/license-LGPL-blue.svg)](https://github.com/martinpaljak/java-ssh-provider/blob/main/LICENSE)
 &nbsp;[![Latest release](https://img.shields.io/github/release/martinpaljak/java-ssh-provider.svg)](https://github.com/martinpaljak/java-ssh-provider/releases/latest)
