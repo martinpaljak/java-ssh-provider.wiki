@@ -163,7 +163,8 @@ The next "Fire-and-forget" use is generating (and verifying) `SSHSIG` signatures
 The third and probably least interesting use case is generating and verifying low level SSH signatures of any type, some of what requires delicate tuning and should probably not be done outside of test and debug contexts.
 
 # Create and verify `SSHSIG` files
-The preferred signature method for using with SSH keys is OpenSSH [`SSHSIG`](https://github.com/openssh/openssh-portable/blob/master/PROTOCOL.sshsig) format.
+
+[`SSHSIG`](https://github.com/openssh/openssh-portable/blob/master/PROTOCOL.sshsig) is a simple and lightweight signature format from OpenSSH. It has no ["canonical XML"](https://en.wikipedia.org/wiki/Associated_Signature_Containers) or [ASN.1](https://en.wikipedia.org/wiki/Cryptographic_Message_Syntax) or ["canonical JSON"](https://wiki.laptop.org/go/Canonical_JSON) nor tries to mimic [ASN.1 or maybe JWT-s, but in CBOR](https://datatracker.ietf.org/doc/html/rfc8152), which make them simple and easy to work with. Furthermore, it is used by Git for commit signatures. It is a fun little format to work with and has widespread and easy accessibility due to OpenSSH/Git background.
 
 ## Creating `SSHSIG` files
 
