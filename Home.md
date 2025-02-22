@@ -2,9 +2,9 @@
 > This page serves as editor for the upcoming README. Head to [repo home](https://github.com/martinpaljak/java-ssh-provider) or read the [[Tutorial]].
 
 # SSHProvider.java
-[![LGPL-3.0 licensed](https://img.shields.io/badge/license-LGPL-blue.svg)](https://github.com/martinpaljak/java-ssh-provider/blob/main/LICENSE)
+[![MIT licensed](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/martinpaljak/java-ssh-provider/blob/main/LICENSE)
 &nbsp;[![Latest release](https://img.shields.io/github/release/martinpaljak/java-ssh-provider.svg)](https://github.com/martinpaljak/java-ssh-provider/releases/latest)
-&nbsp;[![Maven version](https://img.shields.io/maven-metadata/v?label=javacard.pro%20version&metadataUrl=https%3A%2F%2Fmvn.javacard.pro%2Fmaven%2Fcom%2Fgithub%2Fmartinpaljak%2Fsshprovider%2Fmaven-metadata.xml)](https://gist.github.com/martinpaljak/c77d11d671260e24eef6c39123345cae)
+&nbsp;[![Maven version](https://img.shields.io/maven-metadata/v?label=maven&metadataUrl=https%3A%2F%2Fmvn.javacard.pro%2Fmaven%2Fcom%2Fgithub%2Fmartinpaljak%2Fsshprovider%2Fmaven-metadata.xml)](https://gist.github.com/martinpaljak/c77d11d671260e24eef6c39123345cae)
 &nbsp;[![Build status](https://github.com/martinpaljak/java-ssh-provider/actions/workflows/robot.yml/badge.svg?branch=main)](https://github.com/martinpaljak/java-ssh-provider/actions)
 &nbsp;[![Made in Estonia](https://img.shields.io/badge/Made_in-Estonia-blue)](https://estonia.ee)
 
@@ -15,19 +15,20 @@ The missing key management bridge between (Open)SSH and Java worlds. `SSHProvide
 - verify and create [`SSHSIG`](https://github.com/openssh/openssh-portable/blob/master/PROTOCOL.sshsig) and raw SSH signature formats, also with [SSH certificates](https://github.com/openssh/openssh-portable/blob/master/PROTOCOL.certkeys) (including [webauthn signatures](https://github.com/openssh/openssh-portable/blob/master/PROTOCOL.u2f#L222-L246))
 - use existing OpenSSH [`allowed_signers`](https://man.openbsd.org/ssh-keygen.1#ALLOWED_SIGNERS) trust anchoring files (as used by Git, for example)
 
-Pure Java with _zero_ 3rd party dependencies!
+[Reproducible](https://reproducible-builds.org) 175K .jar from pure Java and _zero_ 3rd party dependencies.
 
 > [!TIP]
-> Sign easily with local hardware keys on remote machines with SSH agent forwarding ❤️ 
+> Sign easily with local hardware keys on remote machines with SSH agent forwarding ❤️
 
 ## How to use
-There is also a longer [[Tutorial]] (WIP)
+There is also a longer [Tutorial](https://github.com/martinpaljak/java-ssh-provider/wiki/Tutorial) (WIP).
+
 ## Access keys in agent
 
 Generate standard signatures with a key in hardware via `$SSH_AUTH_SOCK`
 
 > [!NOTE]
-> Keys are _reported_ by their public key fingerprint (same as shown by `ssh-add -l`) but _can also be addressed_ by full public key/certificate string (as shown by `ssh-add -L` or available in a `.pub` file).
+> Keys are _reported_ by their public key fingerprint (same as shown by `ssh-add -l`) but can _also_ be addressed by full public key/certificate string (as shown by `ssh-add -L` or available in a `.pub` file).
 
 
 ```java
@@ -47,7 +48,7 @@ for (String alias : Collections.list(ks.aliases())) {
 String alias = "SHA256:5DmYCoIkCgEoOnbx3K+UXLhHVh8pX8GXgf7IS8i9QPo";
 
 PrivateKey key = (PrivateKey) ks.getKey(alias);
-Signature sig = Signature.getInstance("SHA256withECDSA"); // standard interoperable signature format
+Signature sig = Signature.getInstance("SHA256withECDSA");
 sig.initSign(key);
 
 // Continue as usual
@@ -70,7 +71,7 @@ Verify it with Java (or vice-versa):
 PublicKey pub = SSHIdentity.fromPath(Paths.get("/tmp/id_ed25519.pub"));
 byte[] signature = SSHSIG.fromArmored(Paths.get("/tmp/helloworld.txt.sig"));
 Signature sig = Signature.getInstance("SSHSIG");
-sig.setParameter(new SSHSIGVerificationSpec("file", "SHA-512")); // Can be omitted for verification
+sig.setParameter(new SSHSIGVerificationSpec("file"));
 sig.initVerify(pub);
 sig.update(Files.readAllBytes(Paths.get("/tmp/helloworld.txt")))
 Assert.assertTrue(sig.verify(signature));
@@ -104,7 +105,7 @@ Assert.assertTrue(sig.verify(signature));
 ## Installation
 
 > [!IMPORTANT]
-> Requires Java 21+ and currently targeting unices only. Source publish pending on final package re-structuring and cleanups. `com.hardssh.provider.SSHProvider` is here to stay.
+> Requires Java 21+ and currently targeting unices only. Maven coordinates might change, but `com.hardssh.provider.SSHProvider` is here to stay.
 
 With Maven:
 ```xml
@@ -119,7 +120,7 @@ With Maven:
     <dependency>
         <groupId>com.github.martinpaljak</groupId>
         <artifactId>sshprovider</artifactId>
-        <version>25.01.23-SNAPSHOT</version>
+        <version>25.02.21</version>
     </dependency>
 </dependencies>
 ```
