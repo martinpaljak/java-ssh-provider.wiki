@@ -54,13 +54,13 @@ Both classes implement the `SSHIdentity` interface, which has a few important me
 interface SSHIdentity {
     String getSSHType();
     SSHPublicKey getKey();
-    Optional<SSHCertificate> asCertificate();
+    Optional<SSHCertificate> asCert();
     Optional<String> getComment();
 }
 ```
 - `getSSHType()` - returns the type of the key (like `ssh-rsa` for plain RSA key or `sk-ssh-ed25519-cert-v01@openssh.com` for an Ed25519 FIDO security key certified key)
 - `getKey()` - returns the `SSHPublicKey` of the identity (either the key itself, or the certified key)
-- `asCertificate()` - returns an `Optional<SSHCertificate>` which is empty for `SSHPublicKey`-s
+- `asCert()` - returns an `Optional<SSHCertificate>` which is empty for `SSHPublicKey`-s
 
 Working with `SSHIdentity` is preferred when you don't want to care if it is actually backed by a plain key or a certified key. It also has a `getComment()` method that returns the comment (if it was present in the parsed string).
 
@@ -77,7 +77,7 @@ SSHPublicKey pub = (SSHPublicKey) kf.generatePublic(new OpenSSHPublicKeySpec(blo
 Same for certificates with a [`CertificateFactory`](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/cert/CertificateFactory.html)
 
 ```java
-byte[] blob = identity.asCertificate().get().getEncoded();
+byte[] blob = identity.asCert().get().getEncoded();
 CertificateFactory cf = CertificateFactory.getInstance("SSH");
 SSHCertificate cert = (SSHCertificate) cf.generateCertificate(new ByteArrayInputStream(blob));
 ```
@@ -136,10 +136,10 @@ KeyStore.Entry entry = ks.getEntry("ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItb...
 
 ## Iterating `KeyStore` entries and `Entry` types
 Two types of entries are available via the `KeyStore`
-- `KeyStore.Entry.PrivateKeyEntry`
-  - returned for _certified keys_ and include a `SSHAgentPrivate` key and a single `SSHCertificate`
+- `KeyStore.PrivateKeyEntry`
+  - returned for _certified keys_ and include a `SSHAgentPrivateKey` and a single `SSHCertificate`
 - `SSHProvider.KeyPairEntry`
-  - returned for _private keys_ for explicit access to the `PublicKey`. Also accessible from `SSHAgentPrivateKey.getIdentity()`
+  - returned for _private keys_ for explicit access to the `PublicKey`. The underlying `SSHIdentity` is also available via `SSHAgentPrivateKey.getIdentity()`
 
 The returned `SSHAgentPrivateKey`-s are only usable with `Signature` classes in the `SSHProvider`.
 
@@ -188,7 +188,7 @@ Signature signature = Signature.getInstance("SSHSIG");
 > All `SSHSIG`-s are scoped to a [namespace](https://github.com/openssh/openssh-portable/blob/master/PROTOCOL.sshsig#L53-L57), which MUST be provided with signature parameter before signing can be done.
 
 ```java
-signature.setParameter(new SSHSIGSigningParameters("namespace"));
+signature.setParameter(new SSHSIGSigningParameters("namespace", ((SSHAgentPrivateKey) key).getIdentity(), "SHA-512"));
 ```
 The namespace used for Git signatures is "git" and for file signatures it is common to use "file".
 
@@ -201,7 +201,7 @@ KeyPairGenerator kpg = KeyPairGenerator.getInstance("...");
 ...
 KeyPair kp = kpg.generateKeyPair();
 
-signature.setParameter(new SSHSIGSigningParameters("namespace", kp.getPublic(), "SHA-256"));
+signature.setParameter(new SSHSIGSigningParameters("namespace", SSHPublicKey.fromJavaKey(kp.getPublic()), "SHA-256"));
 ```
 
 > [!NOTE]
@@ -257,27 +257,27 @@ TODO
 # Development and debugging tools (WIP)
 You probably don't need these or should have a very clear idea why.
 
-- `FIDOKeyParametersSpec` to generate or verify `sk-ssh-ed25519@openssh.com` and `sk-ecdsa-sha2-nistp256@openssh.com` signatures with standard Java PrivateKey/PublicKey pairs
+- `FIDOSignatureParameters` to generate or verify `sk-ssh-ed25519@openssh.com` and `sk-ecdsa-sha2-nistp256@openssh.com` signatures with standard Java PrivateKey/PublicKey pairs
 ```java
 String appdata = "ssh:";
 
-signature.setParameter(new FIDOKeyParametersSpec(appdata));
+signature.setParameter(new FIDOSignatureParameters(appdata));
 signature.initVerify(PublicKey ...)
 
 int counter = 123;
 byte flags = 0x05;
 
-signature.setParameter(new FIDOKeyParametersSpec(appdata, counter, flags));
+signature.setParameter(new FIDOSignatureParameters(appdata.getBytes(StandardCharsets.US_ASCII), counter, flags));
 signature.initSign(PrivateKey ...)
 ```
-- `WebAuthnParametersSpec` to generate `webauthn-sk-ecdsa-sha2-nistp256@openssh.com` signatures with standard Java PrivateKey/PublicKey pairs
+- `SSHSigner.softsign_webauthn` to generate `webauthn-sk-ecdsa-sha2-nistp256@openssh.com` signatures with standard Java PrivateKey/PublicKey pairs
 ```java
-origin = "https://example.com"
+String origin = "https://example.com";
 int counter = 123;
 byte flags = 0x05;
 
-signature.setParameter(new WebAuthnParametersSpec(origin, counter, flags));
-signature.initSign(PrivateKey ...)
+SSHSigner signer = SSHSigner.softsign_webauthn(privateKey, origin, flags, counter);
+SSHSignature sig = signer.sign(data).join();
 ```
 
 
