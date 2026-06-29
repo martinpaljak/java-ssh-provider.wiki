@@ -6,7 +6,7 @@
 [`SSHProvider`](https://github.com/martinpaljak/java-ssh-provider) is a [Java Security](https://docs.oracle.com/en/java/javase/21/security/java-security-overview1.html) Provider for working with (Open)SSH keys, certificates and signatures. As such it needs to be [installed as a Security Provider](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/security/Security.html) first.
 
 ```java
-import com.hardssh.provider.SSHProvider;
+import pro.javacard.ssh.provider.SSHProvider;
 
 Security.addProvider(new SSHProvider());
 ```
@@ -22,9 +22,9 @@ For this to work, you need to have it declared as a dependency for your project.
 
 <dependencies>
     <dependency>
-        <groupId>com.github.martinpaljak</groupId>
-        <artifactId>sshprovider</artifactId>
-        <version>25.02.21</version>
+        <groupId>pro.javacard</groupId>
+        <artifactId>ssh-provider</artifactId>
+        <version>26.06.29</version>
     </dependency>
 </dependencies>
 ```
@@ -113,7 +113,7 @@ for (String alias : Collections.list(ks.aliases())) {
 > [!TIP]
 > This can be triggered via Java's `keytool` as well:
 >
-> `keytool -providerpath sshprovider.jar -providerclass com.hardssh.provider.SSHProvider -list -keystore NONE -storetype SSH -storepass NONE`
+> `keytool -providerpath sshprovider.jar -providerclass pro.javacard.ssh.provider.SSHProvider -list -keystore NONE -storetype SSH -storepass NONE`
 >
 > **NB:** `keytool` expects all certificates to be of `X509Certificate` type, so will barf if there are any SSH certificates.
 
