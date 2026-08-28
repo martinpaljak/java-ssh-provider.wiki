@@ -16,7 +16,11 @@ For this to work, you need to have it declared as a dependency for your project.
 <repositories>
     <repository>
         <id>javacard-pro</id>
-        <url>https://mvn.javacard.pro/maven/</url>
+        <url>https://mvn.javacard.pro/public/</url>
+    </repository>
+    <repository>
+        <id>javacard-pro-snapshots</id>
+        <url>https://mvn.javacard.pro/public-snapshots/</url>
     </repository>
 </repositories>
 
@@ -24,7 +28,7 @@ For this to work, you need to have it declared as a dependency for your project.
     <dependency>
         <groupId>pro.javacard</groupId>
         <artifactId>ssh-provider</artifactId>
-        <version>26.06.29</version>
+        <version>26.08.28-SNAPSHOT</version>
     </dependency>
 </dependencies>
 ```
